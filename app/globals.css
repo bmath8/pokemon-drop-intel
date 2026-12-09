@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: light;
   --background: #f4f6f1;
   --foreground: #090d1b;
   --surface: #ffffff;
@@ -11,6 +12,12 @@
   --collector-yellow: #ffd43b;
   --collector-blue: #1d4ed8;
   --collector-green: #009b72;
+  --energy-live-scan: linear-gradient(
+    90deg in oklch,
+    var(--collector-blue) 0%,
+    var(--collector-green) 50%,
+    var(--collector-yellow) 100%
+  );
 }
 
 @theme inline {
@@ -18,6 +25,10 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --default-transition-duration: 180ms;
+  --default-transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 * {
@@ -26,6 +37,7 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
   width: 100%;
   min-width: 0;
 }
@@ -34,6 +46,9 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-kerning: normal;
+  font-feature-settings: "kern", "liga", "calt";
   min-width: 0;
   width: 100%;
   overflow-x: clip;
@@ -56,8 +71,30 @@ body::selection {
 }
 
 a,
-button {
+button,
+[role="button"] {
   outline-offset: 2px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+@layer base {
+  button:not(:disabled):active,
+  [role="button"]:not(:disabled):active {
+    scale: 0.975;
+    transition: scale 140ms var(--ease-out);
+  }
 }
 
 a:focus-visible,
@@ -67,6 +104,41 @@ select:focus-visible,
 textarea:focus-visible {
   outline: 3px solid #0088ff;
   outline-offset: 3px;
+}
+
+/* Purposeful OKLCH live sweep rail strictly when active stock check is running */
+@keyframes collector-sweep {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.collector-live-rail {
+  background: var(--energy-live-scan);
+  background-size: 200% 100%;
+  animation: collector-sweep 1.6s linear infinite;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .collector-lift {
+    transition:
+      transform 180ms var(--ease-out),
+      background-color 160ms var(--ease-out),
+      border-color 160ms var(--ease-out),
+      box-shadow 180ms var(--ease-out),
+      color 160ms var(--ease-out);
+  }
+  .collector-lift:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+  .collector-card-lift {
+    transition:
+      transform 200ms var(--ease-out),
+      border-color 180ms var(--ease-out),
+      box-shadow 200ms var(--ease-out);
+  }
+  .collector-card-lift:hover {
+    transform: translateY(-3px);
+  }
 }
 
 .no-scrollbar {
@@ -148,5 +220,23 @@ textarea:focus-visible {
   .collector-topbar {
     left: 6rem;
     right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .collector-live-rail {
+    animation: none !important;
+    background-size: 100% 100%;
   }
 }
