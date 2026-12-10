@@ -1,0 +1,16 @@
+{
+  "repo-harness": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|read_file|view_file|grep_search|Bash|PowerShell|Read|Edit|Write|mcp_.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./.agents/hooks/pre-tool-guard.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

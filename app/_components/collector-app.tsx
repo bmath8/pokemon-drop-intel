@@ -515,7 +515,7 @@ function PrimaryButton(props: React.ButtonHTMLAttributes<HTMLButtonElement>) {
     <button
       {...props}
       className={cls(
-        "min-h-11 rounded-[14px] bg-slate-950 px-4 py-2.5 text-sm font-black text-white shadow-lg shadow-slate-950/15 transition hover:-translate-y-0.5 hover:bg-red-600 disabled:cursor-not-allowed disabled:bg-slate-300",
+        "collector-lift min-h-11 rounded-[14px] bg-slate-950 px-4 py-2.5 text-sm font-black text-white shadow-lg shadow-slate-950/15 hover:bg-red-600 disabled:cursor-not-allowed disabled:bg-slate-300",
         props.className,
       )}
     />
@@ -527,7 +527,7 @@ function SecondaryButton(props: React.ButtonHTMLAttributes<HTMLButtonElement>) {
     <button
       {...props}
       className={cls(
-        "min-h-11 rounded-[14px] border border-slate-200 bg-white px-4 py-2.5 text-sm font-black text-slate-800 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:bg-slate-50",
+        "collector-lift min-h-11 rounded-[14px] border border-slate-200 bg-white px-4 py-2.5 text-sm font-black text-slate-800 shadow-sm hover:border-slate-300 hover:bg-slate-50",
         props.className,
       )}
     />
@@ -571,7 +571,7 @@ function HoldingCard({
   return (
     <article
       className={cls(
-        "group overflow-hidden rounded-[24px] border bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl",
+        "collector-card-lift group overflow-hidden rounded-[24px] border bg-white shadow-sm hover:shadow-xl",
         selected ? "border-slate-950 ring-4 ring-slate-950/10" : "border-slate-200",
       )}
     >
@@ -2519,9 +2519,12 @@ export function CollectorApp({
                   Reset dedupe
                 </SecondaryButton>
               </div>
-              <p className="rounded-2xl bg-slate-50 p-4 text-sm font-semibold leading-6 text-slate-600">
+              <div role="status" aria-live="polite" className="relative overflow-hidden rounded-2xl bg-slate-50 p-4 text-sm font-semibold leading-6 text-slate-600">
+                {isStockChecking ? (
+                  <div aria-hidden="true" className="collector-live-rail absolute inset-x-0 top-0 h-[3px]" />
+                ) : null}
                 {stockMonitorStatus}
-              </p>
+              </div>
               <div className="grid gap-2">
                 {stockMonitorResults.length === 0 ? (
                   <p className="rounded-2xl border border-dashed border-slate-200 p-4 text-sm font-semibold text-slate-500">
@@ -2546,7 +2549,7 @@ export function CollectorApp({
                         href={result.href}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex min-h-11 items-center justify-center rounded-[14px] border border-slate-200 bg-white px-4 text-sm font-black text-slate-800 shadow-sm transition hover:-translate-y-0.5 hover:border-sky-300"
+                        className="collector-lift inline-flex min-h-11 items-center justify-center rounded-[14px] border border-slate-200 bg-white px-4 text-sm font-black text-slate-800 shadow-sm hover:border-sky-300"
                       >
                         Open manually
                       </a>
@@ -2681,7 +2684,7 @@ export function CollectorApp({
       </div>
 
       {moreOpen ? (
-        <div className="collector-mobile-more fixed inset-x-3 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-40 rounded-[20px] border border-slate-200 bg-white/95 p-3 shadow-[0_18px_60px_rgba(15,23,42,0.22)] backdrop-blur-2xl lg:hidden">
+        <div className="collector-mobile-more fixed inset-x-3 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] z-40 overscroll-contain rounded-[20px] border border-slate-200 bg-white/95 p-3 shadow-[0_18px_60px_rgba(15,23,42,0.22)] backdrop-blur-2xl lg:hidden">
           <div className="grid grid-cols-2 gap-2">
             {navItems.slice(4).map((item) => (
               <button
