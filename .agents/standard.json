@@ -1,0 +1,7 @@
+{
+  "standard": "brian-os-standards v2",
+  "public": true,
+  "verify": "npm run lint && npx tsc --noEmit && npm test",
+  "verifyDir": ".",
+  "verifyTimeoutSec": 240
+}
